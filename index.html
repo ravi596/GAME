@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Animals and Their Eating Habits: Play and Learn</title>
+<meta name="claude:search" content="A set of six colourful games for class 3 science about animals and what they eat. Children sort herbivores, carnivores and omnivores, build food chains, match teeth and eating habits, and guess animals from riddles. Looks like a bright kids' quiz arcade.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#fff7e0;--card:#fff;--ink:#2b2350;--soft:#6b6490;--g:#2fb86b;--r:#ef5b5b;--o:#ff9f1c;--b:#2f8cf0;--p:#8e5cf0;--line:#ffe0a3}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1d1838;--card:#2a2350;--ink:#fff4d6;--soft:#b9b0e0;--line:#47407a}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1d1838;--card:#2a2350;--ink:#fff4d6;--soft:#b9b0e0;--line:#47407a}
+*,*:before,*:after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Fredoka','Trebuchet MS',system-ui,sans-serif;font-size:18px;line-height:1.4}
+main{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:clamp(26px,6vw,40px);margin:8px 0 2px;text-align:center;color:var(--o)}
+.sub{text-align:center;color:var(--soft);margin:0 0 12px}
+nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:6px 2px 12px}
+nav button{flex:0 0 auto;font:inherit;font-weight:600;border:3px solid var(--line);background:var(--card);color:var(--ink);border-radius:18px;padding:8px 14px;cursor:pointer}
+nav button[aria-selected=true]{background:var(--p);border-color:var(--p);color:#fff}
+.stars{text-align:center;font-size:22px;margin-bottom:6px;min-height:30px}
+.card{background:var(--card);border:3px solid var(--line);border-radius:28px;padding:20px;text-align:center}
+.card h2{margin:0 0 4px;font-size:26px}
+.tag{display:inline-block;background:var(--b);color:#fff;border-radius:12px;padding:2px 12px;font-size:15px;margin-bottom:8px}
+.big{font-size:clamp(72px,22vw,120px);line-height:1;margin:8px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.btn{font:inherit;font-weight:700;font-size:19px;color:#fff;border:0;border-radius:18px;padding:12px 18px;cursor:pointer;min-width:120px;box-shadow:0 5px 0 rgba(0,0,0,.2)}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.btn:focus-visible,nav button:focus-visible{outline:4px solid var(--b);outline-offset:2px}
+.h{background:var(--g)}.c{background:var(--r)}.o{background:var(--o)}.n{background:var(--p)}.opt{background:var(--b)}
+.msg{min-height:56px;margin-top:12px;font-weight:600;font-size:18px}
+.ok{color:var(--g)}.no{color:var(--r)}
+.prog{height:12px;background:var(--line);border-radius:8px;overflow:hidden;margin:10px 0}
+.prog i{display:block;height:100%;background:var(--g);width:0;transition:width .3s}
+.chain{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:12px 0}
+.slot{width:78px;height:78px;border:3px dashed var(--line);border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:40px}
+.slot.f{border-style:solid;border-color:var(--g)}
+.pick{font-size:46px;background:var(--card);border:3px solid var(--line);border-radius:20px;padding:6px 10px;cursor:pointer;font-family:inherit;color:var(--ink)}
+.pick small{display:block;font-size:14px;font-weight:600}
+.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.pop{animation:pp .4s}@keyframes pp{50%{transform:scale(1.25)}}
+@media (prefers-reduced-motion:reduce){.shake,.pop{animation:none}}
+.guide{background:var(--card);border:3px solid var(--line);border-radius:20px;padding:10px 14px;margin:0 0 12px;font-size:16px;color:var(--soft)}
+</style></head><body><main>
+<h1>🐾 Animal Eating Habits</h1>
+<p class="sub">Play all twelve games and quizzes. Earn a star for each one!</p>
+<div class="stars" id="stars" aria-live="polite"></div>
+<nav id="tabs" role="tablist"></nav>
+<div id="stage"></div>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const games=[
+ {id:'sort',t:'🍽️ Food Sorter',tag:'Herbivores, carnivores, omnivores'},
+ {id:'chain',t:'🔗 Food Chain',tag:'Food chain'},
+ {id:'plant',t:'🌿 Plant Power',tag:'Animals depend on plants'},
+ {id:'teeth',t:'🦷 Teeth Match',tag:'Types of teeth'},
+ {id:'habit',t:'🍴 How I Eat',tag:'Eating habits'},
+ {id:'who',t:'🕵️ Who Am I?',tag:'Riddles'},
+ {id:'memory',t:'🃏 Memory Match',tag:'Animals and their food'},
+ {id:'match',t:'🔗 Match Up',tag:'Match the following'},
+ {id:'feed',t:'🍎 Feed the Animal',tag:'Favourite food'},
+ {id:'tf',t:'✅ True or False',tag:'Quick quiz'},
+ {id:'fill',t:'✍️ Fill the Blank',tag:'Fill in the blanks'},
+ {id:'mega',t:'🏅 Mega Quiz',tag:'Whole chapter'}];
+const won={};let cur='sort';
+function tabs(){$('#tabs').innerHTML=games.map(g=>`<button role="tab" aria-selected="${g.id==cur}" data-id="${g.id}">${g.t}${won[g.id]?' ⭐':''}</button>`).join('');
+ $('#stars').textContent=games.map(g=>won[g.id]?'⭐':'☆').join(' ')+(Object.keys(won).length==games.length?'  🏆 You are an Animal Expert!':'');
+ document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>go(b.dataset.id))}
+function go(id){cur=id;tabs();({sort,chain,plant:()=>quiz(Q.plant,'plant'),teeth:()=>quiz(Q.teeth,'teeth'),habit:()=>quiz(Q.habit,'habit'),who:()=>quiz(Q.who,'who'),memory,match,feed:()=>quiz(Q.feed,'feed'),tf:()=>quiz(Q.tf,'tf'),fill:()=>quiz(Q.fill,'fill'),mega})[id]()}
+function shell(g,intro,body){$('#stage').innerHTML=`<div class="guide">${intro}</div><div class="card"><span class="tag">${g.tag}</span><h2>${g.t}</h2>${body}</div>`}
+function finish(id,score,total){const good=score>=Math.ceil(total*.7);if(good){won[id]=1;tabs()}
+ const i=games.findIndex(g=>g.id==id),nx=games[(i+1)%games.length];
+ $('#stage').querySelector('.card').innerHTML=`<div class="big">${good?'🏆':'💪'}</div><h2>${good?'Great job!':'Nice try!'}</h2><p>You got ${score} out of ${total}.${good?' You earned a star!':' Try again to earn your star.'}</p><div class="row"><button class="btn n" id="again">Play again</button><button class="btn opt" id="next">Next: ${nx.t}</button></div>`;
+ $('#again').onclick=()=>go(id);$('#next').onclick=()=>go(nx.id)}
+
+/* Game 1: sort */
+const A=[['🐄','Cow','h','Cows eat only plants.'],['🦁','Lion','c','Lions eat the flesh of other animals.'],['🐻','Bear','o','Bears eat fish and also grass.'],['🐐','Goat','h','Goats eat only plants.'],['🐍','Snake','c','Snakes eat flesh. They do not eat plants.'],['🐕','Dog','o','Dogs eat plants as well as flesh.'],['🐘','Elephant','h','Elephants eat only plants.'],['🐅','Tiger','c','Tigers are flesh-eaters.'],['🐈','Cat','o','Cats eat plants as well as flesh.'],['🧑','Human','o','Human beings eat both plants and flesh.']];
+const K={h:'Herbivore',c:'Carnivore',o:'Omnivore'};
+function sort(){let q=shuffle(A),i=0,s=0;
+ shell(games[0],'<b>Herbivores</b> eat plants. <b>Carnivores</b> eat flesh. <b>Omnivores</b> eat both. Tap the right group for each animal!',`<div class="prog"><i id="pb"></i></div><div class="big" id="an"></div><h2 id="nm"></h2><div class="row"><button class="btn h" data-k="h">🌿 Herbivore</button><button class="btn c" data-k="c">🥩 Carnivore</button><button class="btn o" data-k="o">🍽️ Omnivore</button></div><div class="msg" id="m" aria-live="polite"></div>`);
+ let lock=false;
+ const show=()=>{lock=false;$('#an').textContent=q[i][0];$('#nm').textContent=q[i][1];$('#m').textContent='';$('#pb').style.width=i/q.length*100+'%'};
+ document.querySelectorAll('.row .btn').forEach(b=>b.onclick=()=>{if(lock)return;lock=true;const a=q[i],r=b.dataset.k==a[2];if(r)s++;
+  $('#m').innerHTML=r?`<span class="ok">✅ Yes! ${a[1]} is a ${K[a[2]]}.</span> ${a[3]}`:`<span class="no">❌ ${a[1]} is a ${K[a[2]]}.</span> ${a[3]}`;
+  $('#an').classList.add(r?'pop':'shake');setTimeout(()=>{$('#an').classList.remove('pop','shake');i++;i<q.length?show():finish('sort',s,q.length)},1700)});
+ show()}
+
+/* Game 2: chain */
+const C=[[['🌿','Plant'],['🦌','Deer'],['🦁','Lion']],[['🌱','Grass'],['🦗','Grasshopper'],['🐸','Frog'],['🐍','Snake'],['🦅','Hawk']]];
+function chain(){let lv=0;
+ const play=()=>{const ch=C[lv];let n=0;
+  shell(games[1],'A food chain starts with a <b>plant</b>. Tap the living things in order: who gets eaten first, then who eats it.',`<p>Level ${lv+1} of 2</p><div class="chain" id="sl">${ch.map(()=>'<div class="slot">?</div>').join('')}</div><p>Tap in the right order:</p><div class="row" id="ch"></div><div class="msg" id="m" aria-live="polite"></div>`);
+  $('#ch').innerHTML=shuffle(ch).map(x=>`<button class="pick" data-n="${x[1]}">${x[0]}<small>${x[1]}</small></button>`).join('');
+  document.querySelectorAll('.pick').forEach(b=>b.onclick=()=>{
+   if(b.dataset.n==ch[n][1]){const sl=document.querySelectorAll('.slot')[n];sl.textContent=ch[n][0];sl.classList.add('f','pop');b.remove();n++;$('#m').innerHTML='<span class="ok">✅ Correct!</span>';
+    if(n==ch.length){$('#m').innerHTML=`<span class="ok">🎉 ${ch.map(x=>x[1]).join(' → ')}.</span> The ultimate source of food is plants!`;
+     const bt=document.createElement('div');bt.className='row';bt.innerHTML=`<button class="btn n">${lv<1?'Next level':'Finish'}</button>`;$('#m').after(bt);bt.firstChild.onclick=()=>{if(lv<1){lv++;play()}else{finish('chain',2,2)}}}}
+   else{b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),400);$('#m').innerHTML='<span class="no">Not yet! Who is eaten first?</span>'}})};
+ play()}
+
+/* Quizzes */
+const Q={
+plant:[
+{q:'What is the ultimate source of all food?',o:['🌿 Plants','🦌 Deer','🦗 Insects'],a:0,f:'Plants make their own food. Animals cannot, so everyone depends on plants.'},
+{q:'A deer eats plants and a lion eats the deer. Does the lion depend on plants?',o:['No, never','Yes, indirectly','Only in winter'],a:1,f:'The lion depends on plants indirectly, through the deer.'},
+{q:'Who can make their own food?',o:['Plants','Lions','Cows'],a:0,f:'Plants make their own food. Animals eat plants or other animals or both.'},
+{q:'A chain from a food source to the ultimate consumer is called a…',o:['Food chain','Plant chain','Teeth chain'],a:0,f:'A food chain shows that living things are eaten by other living things in a sequence.'},
+{q:'Why do animals need food?',o:['To get energy and to survive','To sleep','To change colour'],a:0,f:'Animals need food to survive and to get energy for daily activities.'}],
+teeth:[
+{q:'Which animal has sharp, pointed, curved front teeth to tear flesh?',o:['🦁 Lion','🐄 Cow','🐇 Rabbit'],a:0,f:'Carnivores tear flesh with sharp, pointed, curved front teeth.'},
+{q:'Which animal has sharp, broad front teeth to bite leaves?',o:['🐅 Tiger','🐄 Cow','🐍 Snake'],a:1,f:'Cows bite leaves with broad front teeth and chew with flat back teeth.'},
+{q:'Which animal has a pair of very sharp, long front teeth for gnawing carrots?',o:['🐇 Rabbit','🐐 Goat','🐺 Wolf'],a:0,f:'Rabbits, squirrels and rats are gnawing animals.'},
+{q:'Strong grinding teeth at the back help a lion to chew…',o:['Grass','Flesh and bones','Nectar'],a:1,f:'Carnivores grind flesh and bones with strong back teeth.'},
+{q:'Cows and goats have flat back teeth to…',o:['Tear flesh','Chew food properly','Suck blood'],a:1,f:'Strong, flat back teeth help herbivores chew their food properly.'}],
+habit:[
+{q:'Which animal chews the cud?',o:['🐃 Buffalo','🐍 Snake','🦋 Butterfly'],a:0,f:'Cud chewers bring swallowed food back into the mouth and chew it again. Goats, camels and deer do it too.'},
+{q:'Which animal swallows food without chewing?',o:['🐇 Rabbit','🐍 Snake','🐘 Elephant'],a:1,f:'Snakes, frogs and lizards swallow food without chewing.'},
+{q:'Which animal catches insects with a long sticky tongue?',o:['🐸 Frog','🐈 Cat','🦅 Hawk'],a:0,f:'A frog shoots out its sticky tongue to catch insects.'},
+{q:'How do dogs and cats drink milk?',o:['By sucking','By lapping with the tongue','With a trunk'],a:1,f:'Dogs and cats lap up milk and water with their tongues.'},
+{q:'Which animal sucks nectar with a long hollow coiled tube?',o:['🦋 Butterfly','🦟 Mosquito','🐀 Rat'],a:0,f:'A butterfly sucks nectar from flowers through its coiled tube.'},
+{q:'Which animal uses a trunk to uproot plants and squirt water into its mouth?',o:['🐘 Elephant','🐄 Cow','🦁 Lion'],a:0,f:'An elephant uses its trunk to eat and to drink.'},
+{q:'Squirrels and rats bite and gnaw food using their…',o:['Long front teeth','Trunks','Suckers'],a:0,f:'Gnawing animals use long, sharp front teeth.'}],
+who:[
+{q:'I swallow my food without chewing. I have a flexible jaw.',o:['🐍 Snake','🐇 Rabbit','🐄 Cow'],a:0,f:'A snake can even swallow animals bigger than itself.'},
+{q:'I sting you and suck your blood with a sharp hollow tube.',o:['🦋 Butterfly','🦟 Mosquito','🦎 Lizard'],a:1,f:'Mosquitoes have no teeth. Leeches also suck blood.'},
+{q:'I drink milk with the help of my tongue.',o:['🐈 Cat','🐘 Elephant','🐸 Frog'],a:0,f:'Cats and dogs lap up liquid food.'},
+{q:'I uproot plants with my trunk.',o:['🐘 Elephant','🐅 Tiger','🐻 Bear'],a:0,f:'The trunk helps an elephant eat and drink.'},
+{q:'I eat both fish and grass. What am I?',o:['🐻 Bear','🐄 Cow','🦁 Lion'],a:0,f:'Bears are omnivores.'},
+{q:'I eat only plants and I chew the cud. A camel is my cousin.',o:['🐺 Wolf','🐐 Goat','🐍 Snake'],a:1,f:'Goats, sheep, camels and deer are cud chewing animals.'}]};
+function quiz(list,id){const g=games.find(x=>x.id==id),q=shuffle(list).map(x=>{const c=x.o[x.a];return{...x,o:shuffle(x.o),c}});let i=0,s=0,lock=false;
+ const intro={plant:'Plants make food. Animals depend on them directly or indirectly.',teeth:'Different foods need different teeth. Pick the right animal!',habit:'Animals eat in many ways: chewing, swallowing, gnawing, lapping and sucking.',who:'Read each riddle and guess the animal.',feed:'Every animal has a favourite food. Pick the right one to feed it!',tf:'Read each sentence. Is it true or false?',fill:'Choose the word that completes each sentence.',mega:'12 questions from the whole chapter. Can you get 9 right?'}[id];
+ shell(g,intro,'<div class="prog"><i id="pb"></i></div><h2 id="qq"></h2><div class="row" id="oo" style="flex-direction:column;align-items:stretch"></div><div class="msg" id="m" aria-live="polite"></div>');
+ const show=()=>{lock=false;const x=q[i];$('#pb').style.width=i/q.length*100+'%';$('#qq').textContent=x.q;$('#m').textContent='';
+  $('#oo').innerHTML=x.o.map(t=>`<button class="btn opt">${t}</button>`).join('');
+  document.querySelectorAll('#oo .btn').forEach(b=>b.onclick=()=>{if(lock)return;lock=true;const r=b.textContent==x.c;if(r)s++;b.classList.remove('opt');b.classList.add(r?'h':'c',r?'pop':'shake');
+   $('#m').innerHTML=(r?'<span class="ok">✅ Correct! </span>':`<span class="no">❌ The answer is ${x.c}. </span>`)+x.f;
+   setTimeout(()=>{i++;i<q.length?show():finish(id,s,q.length)},2200)})};
+ show()}
+const FOOD=['Monkeys love bananas.','Lions eat the flesh of other animals.','Hens eat grains or worms.','Cows are herbivores and eat plants.','Rabbits gnaw carrots with their long front teeth.','Butterflies suck nectar from flowers.'];
+function memory(){const P=[['🐒','🍌'],['🦁','🥩'],['🐔','🌾'],['🐄','🌿'],['🐰','🥕'],['🦋','🌸']];
+ let cards=shuffle(P.flatMap((p,i)=>[[p[0],i],[p[1],i]])),open=[],done=0,moves=0,lock=false;
+ shell(games.find(g=>g.id=='memory'),'Flip two cards. Find each animal and its favourite food!','<p id="mv">Moves: 0</p><div id="gr" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px"></div><div class="msg" id="m" aria-live="polite"></div>');
+ $('#gr').innerHTML=cards.map((c,i)=>`<button class="pick" data-i="${i}" style="height:84px" aria-label="card">❓</button>`).join('');
+ const B=()=>document.querySelectorAll('#gr .pick');
+ B().forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(lock||b.disabled||open.includes(i))return;b.textContent=cards[i][0];open.push(i);
+  if(open.length==2){moves++;$('#mv').textContent='Moves: '+moves;const[a,c]=open;
+   if(cards[a][1]==cards[c][1]){[a,c].forEach(k=>{const e=B()[k];e.disabled=true;e.style.borderColor='var(--g)';e.classList.add('pop')});open=[];done++;$('#m').innerHTML='<span class="ok">✅ A match!</span> '+FOOD[cards[a][1]];if(done==6)setTimeout(()=>finish('memory',1,1),1400)}
+   else{lock=true;$('#m').innerHTML='<span class="no">Not a match. Try again!</span>';setTimeout(()=>{[a,c].forEach(k=>B()[k].textContent='❓');open=[];lock=false},900)}}})}
+function match(){const P=[['🦟 Mosquito','Sharp hollow sucking tube'],['🐅 Tiger','Sharp pointed front teeth'],['🌿 Herbivores','Plant-eaters'],['🧑 Humans','Omnivores'],['🐃 Buffaloes','Chew the cud']];let sel=null,done=0;
+ shell(games.find(g=>g.id=='match'),'Tap a word on the left, then tap its partner on the right.','<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div id="L" class="row" style="flex-direction:column;margin:0"></div><div id="R" class="row" style="flex-direction:column;margin:0"></div></div><div class="msg" id="m" aria-live="polite"></div>');
+ $('#L').innerHTML=P.map((p,i)=>`<button class="btn n" data-i="${i}">${p[0]}</button>`).join('');
+ $('#R').innerHTML=shuffle(P.map((p,i)=>[p[1],i])).map(p=>`<button class="btn opt" data-i="${p[1]}">${p[0]}</button>`).join('');
+ document.querySelectorAll('#L .btn').forEach(b=>b.onclick=()=>{if(b.disabled)return;document.querySelectorAll('#L .btn').forEach(x=>x.style.outline='');sel=b;b.style.outline='4px solid var(--o)'});
+ document.querySelectorAll('#R .btn').forEach(b=>b.onclick=()=>{if(!sel||b.disabled)return;
+  if(sel.dataset.i==b.dataset.i){sel.style.outline='';[sel,b].forEach(x=>{x.disabled=true;x.className='btn h'});sel=null;done++;$('#m').innerHTML='<span class="ok">✅ Match!</span>';if(done==5)setTimeout(()=>finish('match',1,1),900)}
+  else{b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),400);$('#m').innerHTML='<span class="no">Try another partner!</span>'}})}
+const mk=(q,o,a,f)=>({q,o,a:o.indexOf(a),f});
+Q.tf=[['A lion is a herbivore.',0,'Lions are carnivores. They eat flesh.'],['Plants can make their own food.',1,'Animals cannot make food, but plants can.'],['Cows and goats have flat teeth at the back.',1,'Flat back teeth help them chew food properly.'],['Snakes chew their food well.',0,'Snakes swallow food without chewing.'],['Human beings are omnivores.',1,'We eat plants as well as flesh.'],['Rabbits have very sharp, long front teeth.',1,'They use them to gnaw food like carrots.'],['A mosquito bites with strong teeth.',0,'It has a sharp hollow tube, not teeth.'],['A food chain starts with a plant.',1,'Plants are the ultimate source of food.'],['Dogs lap up water with their tongues.',1,'Dogs and cats lap up liquid food.'],['Carnivores eat only plants.',0,'Carnivores eat the flesh of other animals.']].map(([q,t,f])=>mk('True or false? '+q,['✅ True','❌ False'],t?'✅ True':'❌ False',f));
+const O3=['Herbivore','Carnivore','Omnivore'];
+Q.fill=[mk('A deer is a ______.',O3,'Herbivore','Deer eat only plants.'),mk('A tiger is a ______.',O3,'Carnivore','Tigers eat flesh.'),mk('A dog is an ______.',O3,'Omnivore','Dogs eat plants and flesh.'),mk('A ______ sucks the nectar of flowers.',['Butterfly','Mosquito','Lizard'],'Butterfly','It uses a long hollow coiled tube.'),mk('Snakes ______ their food.',['swallow','chew','gnaw'],'swallow','Snakes have no chewing teeth, but a flexible jaw.'),mk('A frog has a long, ______ tongue.',['sticky','dry','hard'],'sticky','It shoots it out to catch insects.'),mk('The chain from a food source to the ultimate consumer is a food ______.',['chain','map','tree'],'chain','A food chain shows who eats whom.')];
+Q.feed=[['🐒 Monkey','🍌',['🍌','🥩','🥛'],'Monkeys love bananas.'],['🦁 Lion','🥩',['🥩','🌾','🍌'],'Lions eat flesh.'],['🐔 Hen','🌾',['🌾','🥩','🥛'],'Hens eat grains or worms.'],['🐄 Cow','🌿',['🌿','🥩','🐟'],'Cows eat only plants.'],['🐰 Rabbit','🥕',['🥕','🥩','🐟'],'Rabbits gnaw carrots.'],['🐈 Cat','🥛',['🥛','🍌','🌿'],'Cats lap up milk.'],['🦋 Butterfly','🌸',['🌸','🥩','🐟'],'It sucks nectar from flowers.']].map(([n,a,o,f])=>mk(n+' is hungry! What should we feed it?',o,a,f));
+function mega(){const all=[...Q.plant,...Q.teeth,...Q.habit,...Q.who,...Q.tf,...Q.fill,...Q.feed];
+ const hots=mk('Raghav feeds his dog and rabbit only milk and chapati. Is that right?',['Yes, all animals eat the same','No, each needs its own proper food','Yes, milk is enough'],'No, each needs its own proper food','A dog is an omnivore and a rabbit is a herbivore, so a rabbit needs plants like carrots.');
+ quiz([hots,...shuffle(all).slice(0,11)],'mega')}
+tabs();go('sort');
+</script></body></html>
+
